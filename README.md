@@ -2184,6 +2184,10 @@ pnpm lint:fix     # oxlint + oxfmt
 pnpm typecheck    # tsc
 ```
 
+### Office integration development
+
+Maintainers with access to the Office workspace can run `OFFICE_WORKSPACE=/path/to/office npm run sync:office` to verify its Hucre build from this checkout. Use `.office-source/src` to edit code owned by that workspace and `npm run sync:office -- --downstream` to verify the affected linked packages. The standard Hucre build and release workflow is unchanged.
+
 ### `hucre/ooxml` — low-level part parsers
 
 `parseChart`, `parsePivotTable`, `parseSlicers`, `parseThemeColors` and

@@ -84,6 +84,8 @@
   "scripts": {
     "bench": "node bench/index.mjs",
     "build": "obuild",
+    "build:office": "node .office-workspace/scripts/source-maintenance.mjs build",
+    "sync:office": "node --input-type=module -e \"import { existsSync } from 'node:fs'; import { resolve } from 'node:path'; import { pathToFileURL } from 'node:url'; const entry = resolve(process.env.OFFICE_WORKSPACE || '.office-workspace', 'scripts/source-maintenance.mjs'); if (!existsSync(entry)) throw Error('Office workspace not found. Set OFFICE_WORKSPACE to your trusted flyfish-dev/office checkout.'); process.argv.splice(1, 0, entry, 'sync'); await import(pathToFileURL(entry).href);\" --",
     "verify:package": "pnpm build && node scripts/verify-package.mjs",
     "coverage": "vitest run --coverage",
     "size": "pnpm build && node scripts/size.mjs",
